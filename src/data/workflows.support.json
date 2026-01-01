@@ -1,0 +1,1027 @@
+[
+    {
+        "id": "support-ops-001",
+        "title": "Customer Support Ticket Intake",
+        "category": "support",
+        "subcategory": "Tickets",
+        "description": "Receive customer support tickets via webhook.",
+        "difficulty": "Beginner",
+        "tags": [
+            "support",
+            "tickets",
+            "webhook"
+        ],
+        "requirements": [
+            "Webhook"
+        ],
+        "useCase": "Centralize incoming support tickets",
+        "n8nWorkflow": {
+            "name": "Customer Support Ticket Intake",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "support-ticket",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                }
+            ],
+            "connections": {},
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-002",
+        "title": "New Ticket Email Notification",
+        "category": "support",
+        "subcategory": "Notifications",
+        "description": "Notify support team when a new ticket is created.",
+        "difficulty": "Beginner",
+        "tags": [
+            "email",
+            "notifications"
+        ],
+        "requirements": [
+            "Email SMTP"
+        ],
+        "useCase": "Alert support agents instantly",
+        "n8nWorkflow": {
+            "name": "New Ticket Email Notification",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "support-ticket-email",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Send Email",
+                    "type": "n8n-nodes-base.emailSend",
+                    "typeVersion": 2,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "toEmail": "support@example.com","subject": "New Support Ticket",
+
+                        "text": "A new support ticket has been submitted."
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Send Email",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-003",
+        "title": "New Ticket Slack Alert",
+        "category": "support",
+        "subcategory": "Notifications",
+        "description": "Send Slack alerts for new support tickets.",
+        "difficulty": "Beginner",
+        "tags": [
+            "slack",
+            "alerts"
+        ],
+        "requirements": [
+            "Slack"
+        ],
+        "useCase": "Real-time ticket alerts",
+        "n8nWorkflow": {
+            "name": "New Ticket Slack Alert",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "support-ticket-slack",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Send Slack Message",
+                    "type": "n8n-nodes-base.slack",
+                    "typeVersion": 1,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "channel": "#support",
+                        "text": "New customer support ticket received"
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Send Slack Message",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-004",
+        "title": "Automatic Ticket Acknowledgement",
+        "category": "support",
+        "subcategory": "Customer Communication",
+        "description": "Send automatic acknowledgement to customers.",
+        "difficulty": "Beginner",
+        "tags": [
+            "email",
+            "automation"
+        ],
+        "requirements": [
+            "Email SMTP"
+        ],
+        "useCase": "Confirm ticket receipt",
+        "n8nWorkflow": {
+            "name": "Automatic Ticket Acknowledgement",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "support-acknowledgement",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Send Acknowledgement",
+                    "type": "n8n-nodes-base.emailSend",
+                    "typeVersion": 2,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "toEmail": "={{$json.email}}",
+                        "subject": "We Received Your Request",
+                        "text": "Our support team has received your ticket."
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Send Acknowledgement",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-005",
+        "title": "Ticket Priority Classification",
+        "category": "support",
+        "subcategory": "Routing",
+        "description": "Classify tickets based on priority.",
+        "difficulty": "Intermediate",
+        "tags": [
+            "priority",
+            "if"
+        ],
+        "requirements": [
+            "Webhook"
+        ],
+        "useCase": "Identify urgent tickets",
+        "n8nWorkflow": {
+            "name": "Ticket Priority Classification",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "support-priority",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Check Priority",
+                    "type": "n8n-nodes-base.if",
+                    "typeVersion": 2,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "conditions": {
+                            "string": [
+                                {
+                                    "value1": "={{$json.priority}}",
+                                    "operation": "equal",
+                                    "value2": "high"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Check Priority",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-006",
+        "title": "Escalate High Priority Tickets",
+        "category": "support",
+        "subcategory": "Escalation",
+        "description": "Notify managers about high priority tickets.",
+        "difficulty": "Intermediate",
+        "tags": [
+            "escalation",
+            "slack"
+        ],
+        "requirements": [
+            "Slack"
+        ],
+        "useCase": "Ensure urgent tickets are handled fast",
+        "n8nWorkflow": {
+            "name": "Escalate High Priority Tickets",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "support-escalation",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Escalate via Slack",
+                    "type": "n8n-nodes-base.slack",
+                    "typeVersion": 1,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "channel": "#support-escalations",
+                        "text": "High priority support ticket requires attention"
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Escalate via Slack",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-007",
+        "title": "Support Ticket Assignment",
+        "category": "support",
+        "subcategory": "Assignment",
+        "description": "Assign tickets to agents based on category.",
+        "difficulty": "Advanced",
+        "tags": [
+            "assignment",
+            "routing"
+        ],
+        "requirements": [
+            "Webhook"
+        ],
+        "useCase": "Automate ticket assignment",
+        "n8nWorkflow": {
+            "name": "Support Ticket Assignment",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "support-assignment",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Check Category",
+                    "type": "n8n-nodes-base.if",
+                    "typeVersion": 2,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "conditions": {
+                            "string": [
+                                {
+                                    "value1": "={{$json.category}}",
+                                    "operation": "equal",
+                                    "value2": "billing"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Check Category",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-008",
+        "title": "Daily Open Ticket Reminder",
+        "category": "support",
+        "subcategory": "Reminders",
+        "description": "Remind team about open tickets daily.",
+        "difficulty": "Beginner",
+        "tags": [
+            "reminder",
+            "schedule"
+        ],
+        "requirements": [
+            "Email SMTP"
+        ],
+        "useCase": "Reduce ticket backlog",
+        "n8nWorkflow": {
+            "name": "Daily Open Ticket Reminder",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Schedule Trigger",
+                    "type": "n8n-nodes-base.scheduleTrigger",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "rule": {
+                            "interval": [
+                                {
+                                    "field": "days",
+                                    "value": 1
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Send Reminder",
+                    "type": "n8n-nodes-base.emailSend",
+                    "typeVersion": 2,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "toEmail": "support@example.com","subject": "Open Support Tickets Reminder",
+
+                        "text": "Please review and resolve open support tickets."
+                    }
+                }
+            ],
+            "connections": {
+                "Schedule Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Send Reminder",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-009",
+        "title": "Customer Satisfaction Survey Trigger",
+        "category": "support",
+        "subcategory": "Feedback",
+        "description": "Send satisfaction survey after ticket resolution.",
+        "difficulty": "Beginner",
+        "tags": [
+            "survey",
+            "feedback"
+        ],
+        "requirements": [
+            "Email SMTP"
+        ],
+        "useCase": "Collect CSAT feedback",
+        "n8nWorkflow": {
+            "name": "Customer Satisfaction Survey Trigger",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "support-survey",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Send Survey",
+                    "type": "n8n-nodes-base.emailSend",
+                    "typeVersion": 2,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "toEmail": "={{$json.email}}",
+                        "subject": "How Did We Do?",
+                        "text": "Please rate your support experience."
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Send Survey",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-010",
+        "title": "Support Ticket Data Cleanup",
+        "category": "support",
+        "subcategory": "Data",
+        "description": "Normalize incoming ticket data.",
+        "difficulty": "Beginner",
+        "tags": [
+            "data",
+            "cleanup"
+        ],
+        "requirements": [
+            "Webhook"
+        ],
+        "useCase": "Improve ticket data quality",
+        "n8nWorkflow": {
+            "name": "Support Ticket Data Cleanup",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "support-cleanup",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Normalize Email",
+                    "type": "n8n-nodes-base.set",
+                    "typeVersion": 2,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "values": {
+                            "string": [
+                                {
+                                    "name": "email",
+                                    "value": "={{$json.email.toLowerCase()}}"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Normalize Email",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-011",
+        "title": "Support SLA Breach Alert",
+        "category": "support",
+        "subcategory": "Monitoring",
+        "description": "Alert when SLA is breached.",
+        "difficulty": "Intermediate",
+        "tags": [
+            "sla",
+            "alerts"
+        ],
+        "requirements": [
+            "Slack"
+        ],
+        "useCase": "Prevent SLA violations",
+        "n8nWorkflow": {
+            "name": "Support SLA Breach Alert",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "sla-breach",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Send SLA Alert",
+                    "type": "n8n-nodes-base.slack",
+                    "typeVersion": 1,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "channel": "#support-alerts",
+                        "text": "Support SLA breached for a ticket"
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Send SLA Alert",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-012",
+        "title": "Weekly Support Report",
+        "category": "support",
+        "subcategory": "Reporting",
+        "description": "Send weekly support performance report.",
+        "difficulty": "Intermediate",
+        "tags": [
+            "report",
+            "weekly"
+        ],
+        "requirements": [
+            "Email SMTP"
+        ],
+        "useCase": "Track support KPIs",
+        "n8nWorkflow": {
+            "name": "Weekly Support Report",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Schedule Trigger",
+                    "type": "n8n-nodes-base.scheduleTrigger",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "rule": {
+                            "interval": [
+                                {
+                                    "field": "weeks",
+                                    "value": 1
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Send Report",
+                    "type": "n8n-nodes-base.emailSend",
+                    "typeVersion": 2,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "toEmail": "manager@example.com","subject": "Weekly Support Report",
+
+                        "text": "Here is the weekly support summary."
+                    }
+                }
+            ],
+            "connections": {
+                "Schedule Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Send Report",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-013",
+        "title": "Customer Account Update Notification",
+        "category": "support",
+        "subcategory": "Customer Communication",
+        "description": "Notify customers about account updates.",
+        "difficulty": "Beginner",
+        "tags": [
+            "account",
+            "email"
+        ],
+        "requirements": [
+            "Email SMTP"
+        ],
+        "useCase": "Communicate account changes",
+        "n8nWorkflow": {
+            "name": "Customer Account Update Notification",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "account-update",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Send Update Email",
+                    "type": "n8n-nodes-base.emailSend",
+                    "typeVersion": 2,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "toEmail": "={{$json.email}}",
+                        "subject": "Account Update",
+                        "text": "Your account has been updated."
+                    }
+                }
+            ],
+            "connections": {
+                "Webhook Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Send Update Email",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-014",
+        "title": "Support Knowledge Base Suggestion",
+        "category": "support",
+        "subcategory": "Self-Service",
+        "description": "Suggest knowledge base articles automatically.",
+        "difficulty": "Advanced",
+        "tags": [
+            "knowledge-base",
+            "automation"
+        ],
+        "requirements": [
+            "Webhook"
+        ],
+        "useCase": "Deflect tickets with self-service",
+        "n8nWorkflow": {
+            "name": "Support Knowledge Base Suggestion",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Webhook Trigger",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "path": "kb-suggestion",
+                        "httpMethod": "POST",
+                        "responseMode": "onReceived"
+                    }
+                }
+            ],
+            "connections": {},
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    },
+    {
+        "id": "support-ops-015",
+        "title": "Support System Health Check",
+        "category": "support",
+        "subcategory": "Operations",
+        "description": "Monitor support system availability.",
+        "difficulty": "Intermediate",
+        "tags": [
+            "healthcheck",
+            "monitoring"
+        ],
+        "requirements": [
+            "HTTP API"
+        ],
+        "useCase": "Ensure support tools are online",
+        "n8nWorkflow": {
+            "name": "Support System Health Check",
+            "nodes": [
+                {
+                    "id": "1",
+                    "name": "Schedule Trigger",
+                    "type": "n8n-nodes-base.scheduleTrigger",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        300
+                    ],
+                    "parameters": {
+                        "rule": {
+                            "interval": [
+                                {
+                                    "field": "hours",
+                                    "value": 1
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "id": "2",
+                    "name": "Check System Status",
+                    "type": "n8n-nodes-base.httpRequest",
+                    "typeVersion": 4,
+                    "position": [
+                        450,
+                        300
+                    ],
+                    "parameters": {
+                        "url": "https://status.supportsystem.com/health","method": "GET"
+
+                    }
+                }
+            ],
+            "connections": {
+                "Schedule Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Check System Status",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "active": false,
+            "settings": {},
+            "versionId": "1",
+            "meta": {
+                "instanceId": "ai-generated"
+            }
+        }
+    }
+]

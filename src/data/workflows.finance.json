@@ -1,0 +1,671 @@
+[
+{
+"id": "finance-001",
+"title": "Invoice Webhook Intake",
+"category": "finance",
+"subcategory": "Invoicing",
+"description": "Receive newly generated invoices via webhook.",
+"difficulty": "Beginner",
+"tags": ["invoice", "webhook"],
+"requirements": ["Webhook"],
+"useCase": "Centralize invoice intake",
+"n8nWorkflow": {
+"name": "Invoice Webhook Intake",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "invoice-intake",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-002",
+"title": "Invoice Email Delivery",
+"category": "finance",
+"subcategory": "Invoicing",
+"description": "Email invoices automatically to customers.",
+"difficulty": "Beginner",
+"tags": ["invoice", "email"],
+"requirements": ["Email SMTP"],
+"useCase": "Send invoices instantly",
+"n8nWorkflow": {
+"name": "Invoice Email Delivery",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "invoice-email",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Invoice Email",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "={{$json.email}}",
+"subject": "Your Invoice",
+"text": "Please find your invoice attached."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Invoice Email", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-003",
+"title": "Payment Received Slack Alert",
+"category": "finance",
+"subcategory": "Payments",
+"description": "Notify finance team when payment is received.",
+"difficulty": "Beginner",
+"tags": ["payments", "slack"],
+"requirements": ["Slack"],
+"useCase": "Real-time payment notifications",
+"n8nWorkflow": {
+"name": "Payment Received Slack Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "payment-received",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Slack Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#finance",
+"text": "A payment has been received"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Slack Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-004",
+"title": "Overdue Invoice Reminder",
+"category": "finance",
+"subcategory": "Collections",
+"description": "Send reminders for overdue invoices.",
+"difficulty": "Intermediate",
+"tags": ["overdue", "reminder"],
+"requirements": ["Email SMTP"],
+"useCase": "Improve invoice collection",
+"n8nWorkflow": {
+"name": "Overdue Invoice Reminder",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "days", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Reminder",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[customer@example.com](mailto:customer@example.com)",
+"subject": "Invoice Overdue",
+"text": "Your invoice is overdue. Please make payment."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Reminder", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-005",
+"title": "Expense Submission Intake",
+"category": "finance",
+"subcategory": "Expenses",
+"description": "Receive employee expense submissions.",
+"difficulty": "Beginner",
+"tags": ["expenses", "webhook"],
+"requirements": ["Webhook"],
+"useCase": "Centralize expense tracking",
+"n8nWorkflow": {
+"name": "Expense Submission Intake",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "expense-submit",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-006",
+"title": "Expense Approval Routing",
+"category": "finance",
+"subcategory": "Expenses",
+"description": "Route expenses for approval based on amount.",
+"difficulty": "Intermediate",
+"tags": ["expenses", "approval"],
+"requirements": ["Webhook"],
+"useCase": "Automate expense approvals",
+"n8nWorkflow": {
+"name": "Expense Approval Routing",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "expense-approval",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Check Amount",
+"type": "n8n-nodes-base.if",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"conditions": {
+"number": [
+{
+"value1": "={{$json.amount}}",
+"operation": "larger",
+"value2": 500
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Check Amount", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-007",
+"title": "Monthly Financial Report",
+"category": "finance",
+"subcategory": "Reporting",
+"description": "Send monthly financial summary to leadership.",
+"difficulty": "Intermediate",
+"tags": ["monthly", "report"],
+"requirements": ["Email SMTP"],
+"useCase": "Review monthly financials",
+"n8nWorkflow": {
+"name": "Monthly Financial Report",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "months", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Report",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[finance@example.com](mailto:finance@example.com)",
+"subject": "Monthly Financial Report",
+"text": "Here is the monthly financial summary."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Report", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-008",
+"title": "Budget Threshold Alert",
+"category": "finance",
+"subcategory": "Budgeting",
+"description": "Alert when budget threshold is exceeded.",
+"difficulty": "Intermediate",
+"tags": ["budget", "alerts"],
+"requirements": ["Slack"],
+"useCase": "Prevent overspending",
+"n8nWorkflow": {
+"name": "Budget Threshold Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "budget-alert",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Budget Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#finance-alerts",
+"text": "Budget threshold exceeded"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Budget Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-009",
+"title": "Revenue Webhook Intake",
+"category": "finance",
+"subcategory": "Revenue",
+"description": "Receive revenue events via webhook.",
+"difficulty": "Beginner",
+"tags": ["revenue", "webhook"],
+"requirements": ["Webhook"],
+"useCase": "Track revenue events",
+"n8nWorkflow": {
+"name": "Revenue Webhook Intake",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "revenue-intake",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-010",
+"title": "Daily Cash Flow Snapshot",
+"category": "finance",
+"subcategory": "Cash Flow",
+"description": "Send daily cash flow snapshot.",
+"difficulty": "Intermediate",
+"tags": ["cashflow", "daily"],
+"requirements": ["Email SMTP"],
+"useCase": "Monitor daily cash position",
+"n8nWorkflow": {
+"name": "Daily Cash Flow Snapshot",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "days", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Snapshot",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[finance@example.com](mailto:finance@example.com)",
+"subject": "Daily Cash Flow Snapshot",
+"text": "Here is the daily cash flow snapshot."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Snapshot", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-011",
+"title": "Tax Document Collection",
+"category": "finance",
+"subcategory": "Compliance",
+"description": "Collect tax-related documents via webhook.",
+"difficulty": "Beginner",
+"tags": ["tax", "compliance"],
+"requirements": ["Webhook"],
+"useCase": "Centralize tax documentation",
+"n8nWorkflow": {
+"name": "Tax Document Collection",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "tax-documents",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-012",
+"title": "Quarterly Financial Forecast",
+"category": "finance",
+"subcategory": "Forecasting",
+"description": "Send quarterly financial forecast.",
+"difficulty": "Advanced",
+"tags": ["forecast", "quarterly"],
+"requirements": ["Email SMTP"],
+"useCase": "Plan upcoming quarters",
+"n8nWorkflow": {
+"name": "Quarterly Financial Forecast",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "months", "value": 3 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Forecast",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[leadership@example.com](mailto:leadership@example.com)",
+"subject": "Quarterly Financial Forecast",
+"text": "Here is the quarterly financial forecast."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Forecast", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-013",
+"title": "Vendor Payment Notification",
+"category": "finance",
+"subcategory": "Vendors",
+"description": "Notify vendors when payments are sent.",
+"difficulty": "Beginner",
+"tags": ["vendors", "payments"],
+"requirements": ["Email SMTP"],
+"useCase": "Improve vendor communication",
+"n8nWorkflow": {
+"name": "Vendor Payment Notification",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "vendor-payment",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Vendor Email",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "={{$json.email}}",
+"subject": "Payment Sent",
+"text": "Your payment has been processed."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Vendor Email", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-014",
+"title": "Financial Data Cleanup",
+"category": "finance",
+"subcategory": "Data",
+"description": "Normalize financial data records.",
+"difficulty": "Beginner",
+"tags": ["data", "cleanup"],
+"requirements": ["Webhook"],
+"useCase": "Improve financial data quality",
+"n8nWorkflow": {
+"name": "Financial Data Cleanup",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "finance-cleanup",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Normalize Currency",
+"type": "n8n-nodes-base.set",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"values": {
+"string": [
+{
+"name": "currency",
+"value": "={{$json.currency.toUpperCase()}}"
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Normalize Currency", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "finance-015",
+"title": "Finance System Health Check",
+"category": "finance",
+"subcategory": "Operations",
+"description": "Monitor finance system API availability.",
+"difficulty": "Intermediate",
+"tags": ["healthcheck", "monitoring"],
+"requirements": ["HTTP API"],
+"useCase": "Ensure finance tools are operational",
+"n8nWorkflow": {
+"name": "Finance System Health Check",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "hours", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Ping Finance API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.finance-system.com/health](https://api.finance-system.com/health)",
+"method": "GET"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Ping Finance API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+}
+]

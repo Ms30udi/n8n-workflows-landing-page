@@ -1,0 +1,710 @@
+[
+{
+"id": "ai-llm-001",
+"title": "AI Prompt Webhook Intake",
+"category": "ai",
+"subcategory": "Prompts",
+"description": "Receive AI prompts via webhook for processing.",
+"difficulty": "Beginner",
+"tags": ["ai", "prompt", "webhook"],
+"requirements": ["Webhook"],
+"useCase": "Centralize AI prompt intake",
+"n8nWorkflow": {
+"name": "AI Prompt Webhook Intake",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-prompt-intake",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-002",
+"title": "AI Text Generation API Call",
+"category": "ai",
+"subcategory": "Generation",
+"description": "Send prompt to LLM API and receive generated text.",
+"difficulty": "Intermediate",
+"tags": ["llm", "generation"],
+"requirements": ["HTTP API"],
+"useCase": "Generate AI-written content",
+"n8nWorkflow": {
+"name": "AI Text Generation API Call",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-generate-text",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Call LLM API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.llmprovider.com/generate](https://api.llmprovider.com/generate)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={{$json}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Call LLM API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-003",
+"title": "AI Response Cleanup",
+"category": "ai",
+"subcategory": "Post-Processing",
+"description": "Normalize and clean AI-generated text.",
+"difficulty": "Beginner",
+"tags": ["cleanup", "text"],
+"requirements": ["Webhook"],
+"useCase": "Prepare AI output for delivery",
+"n8nWorkflow": {
+"name": "AI Response Cleanup",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-cleanup",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Trim Text",
+"type": "n8n-nodes-base.set",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"values": {
+"string": [
+{
+"name": "text",
+"value": "={{$json.text.trim()}}"
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Trim Text", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-004",
+"title": "AI Content Moderation Check",
+"category": "ai",
+"subcategory": "Moderation",
+"description": "Send text to AI moderation API.",
+"difficulty": "Intermediate",
+"tags": ["moderation", "safety"],
+"requirements": ["HTTP API"],
+"useCase": "Filter unsafe AI content",
+"n8nWorkflow": {
+"name": "AI Content Moderation Check",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-moderation",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Moderation API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.llmprovider.com/moderate](https://api.llmprovider.com/moderate)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={{$json}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Moderation API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-005",
+"title": "AI Prompt Template Builder",
+"category": "ai",
+"subcategory": "Prompts",
+"description": "Construct prompts dynamically from inputs.",
+"difficulty": "Beginner",
+"tags": ["prompt", "template"],
+"requirements": ["Webhook"],
+"useCase": "Standardize AI prompts",
+"n8nWorkflow": {
+"name": "AI Prompt Template Builder",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-prompt-template",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Build Prompt",
+"type": "n8n-nodes-base.set",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"values": {
+"string": [
+{
+"name": "prompt",
+"value": "={{$json.context}} {{$json.instruction}}"
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Build Prompt", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-006",
+"title": "AI Summarization Workflow",
+"category": "ai",
+"subcategory": "Summarization",
+"description": "Summarize long text using an LLM API.",
+"difficulty": "Intermediate",
+"tags": ["summary", "llm"],
+"requirements": ["HTTP API"],
+"useCase": "Generate AI summaries",
+"n8nWorkflow": {
+"name": "AI Summarization Workflow",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-summarize",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Call Summary API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.llmprovider.com/summarize](https://api.llmprovider.com/summarize)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={{$json}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Call Summary API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-007",
+"title": "AI Classification Workflow",
+"category": "ai",
+"subcategory": "Classification",
+"description": "Classify text using an LLM.",
+"difficulty": "Intermediate",
+"tags": ["classification", "nlp"],
+"requirements": ["HTTP API"],
+"useCase": "Auto-label text with AI",
+"n8nWorkflow": {
+"name": "AI Classification Workflow",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-classify",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Classification API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.llmprovider.com/classify](https://api.llmprovider.com/classify)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={{$json}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Classification API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-008",
+"title": "AI Sentiment Analysis",
+"category": "ai",
+"subcategory": "Analysis",
+"description": "Analyze sentiment using an LLM API.",
+"difficulty": "Intermediate",
+"tags": ["sentiment", "analysis"],
+"requirements": ["HTTP API"],
+"useCase": "Understand user sentiment",
+"n8nWorkflow": {
+"name": "AI Sentiment Analysis",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-sentiment",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Sentiment API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.llmprovider.com/sentiment](https://api.llmprovider.com/sentiment)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={{$json}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Sentiment API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-009",
+"title": "AI Chatbot Message Intake",
+"category": "ai",
+"subcategory": "Chatbots",
+"description": "Receive chatbot messages via webhook.",
+"difficulty": "Beginner",
+"tags": ["chatbot", "messages"],
+"requirements": ["Webhook"],
+"useCase": "Handle chatbot conversations",
+"n8nWorkflow": {
+"name": "AI Chatbot Message Intake",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-chatbot",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-010",
+"title": "AI Chatbot Response Generation",
+"category": "ai",
+"subcategory": "Chatbots",
+"description": "Generate chatbot replies using an LLM.",
+"difficulty": "Intermediate",
+"tags": ["chatbot", "response"],
+"requirements": ["HTTP API"],
+"useCase": "Automate chatbot replies",
+"n8nWorkflow": {
+"name": "AI Chatbot Response Generation",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-chatbot-response",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Generate Reply",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.llmprovider.com/chat](https://api.llmprovider.com/chat)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={{$json}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Generate Reply", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-011",
+"title": "AI Translation Workflow",
+"category": "ai",
+"subcategory": "Translation",
+"description": "Translate text using an LLM API.",
+"difficulty": "Intermediate",
+"tags": ["translation", "language"],
+"requirements": ["HTTP API"],
+"useCase": "Translate content automatically",
+"n8nWorkflow": {
+"name": "AI Translation Workflow",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-translate",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Translation API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.llmprovider.com/translate](https://api.llmprovider.com/translate)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={{$json}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Translation API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-012",
+"title": "AI Embedding Generation",
+"category": "ai",
+"subcategory": "Embeddings",
+"description": "Generate vector embeddings using an LLM API.",
+"difficulty": "Advanced",
+"tags": ["embeddings", "vector"],
+"requirements": ["HTTP API"],
+"useCase": "Prepare data for semantic search",
+"n8nWorkflow": {
+"name": "AI Embedding Generation",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-embeddings",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Embedding API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.llmprovider.com/embeddings](https://api.llmprovider.com/embeddings)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={{$json}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Embedding API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-013",
+"title": "AI Prompt Logging",
+"category": "ai",
+"subcategory": "Monitoring",
+"description": "Log prompts sent to AI systems.",
+"difficulty": "Beginner",
+"tags": ["logging", "monitoring"],
+"requirements": ["Webhook"],
+"useCase": "Audit AI usage",
+"n8nWorkflow": {
+"name": "AI Prompt Logging",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-prompt-log",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-014",
+"title": "AI Output Quality Check",
+"category": "ai",
+"subcategory": "Quality",
+"description": "Check AI output length and validity.",
+"difficulty": "Intermediate",
+"tags": ["quality", "validation"],
+"requirements": ["Webhook"],
+"useCase": "Validate AI responses",
+"n8nWorkflow": {
+"name": "AI Output Quality Check",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "ai-quality-check",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Check Length",
+"type": "n8n-nodes-base.if",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"conditions": {
+"number": [
+{
+"value1": "={{$json.text.length}}",
+"operation": "larger",
+"value2": 50
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Check Length", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ai-llm-015",
+"title": "AI System Health Check",
+"category": "ai",
+"subcategory": "Operations",
+"description": "Monitor availability of AI provider APIs.",
+"difficulty": "Intermediate",
+"tags": ["healthcheck", "monitoring"],
+"requirements": ["HTTP API"],
+"useCase": "Ensure AI services are operational",
+"n8nWorkflow": {
+"name": "AI System Health Check",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "hours", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Ping AI API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.llmprovider.com/health](https://api.llmprovider.com/health)",
+"method": "GET"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Ping AI API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+}
+]

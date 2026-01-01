@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* Brand colors */
+:root {
+  --brand-bg: #1f1f1f;
+  --brand-card: #2a2a2a;
+  --brand-red: #ff6b5c;
+  --brand-text: #e5e5e5;
+  --brand-muted: #9ca3af;
+}
+
+/* Global UX */
+button {
+  cursor: pointer;
+}

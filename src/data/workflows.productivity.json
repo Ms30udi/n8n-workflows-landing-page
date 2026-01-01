@@ -1,0 +1,697 @@
+[
+{
+"id": "productivity-001",
+"title": "Internal Task Webhook Intake",
+"category": "productivity",
+"subcategory": "Tasks",
+"description": "Receive internal tasks via webhook.",
+"difficulty": "Beginner",
+"tags": ["tasks", "webhook"],
+"requirements": ["Webhook"],
+"useCase": "Centralize internal task intake",
+"n8nWorkflow": {
+"name": "Internal Task Webhook Intake",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "internal-task",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-002",
+"title": "Daily Standup Reminder",
+"category": "productivity",
+"subcategory": "Meetings",
+"description": "Send daily standup reminders to team.",
+"difficulty": "Beginner",
+"tags": ["standup", "reminder"],
+"requirements": ["Slack"],
+"useCase": "Ensure daily standups happen on time",
+"n8nWorkflow": {
+"name": "Daily Standup Reminder",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "days", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Slack Reminder",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#team",
+"text": "Daily standup starting soon"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Slack Reminder", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-003",
+"title": "Internal Announcement Broadcast",
+"category": "productivity",
+"subcategory": "Communication",
+"description": "Broadcast internal announcements via Slack.",
+"difficulty": "Beginner",
+"tags": ["announcements", "slack"],
+"requirements": ["Slack"],
+"useCase": "Share company updates quickly",
+"n8nWorkflow": {
+"name": "Internal Announcement Broadcast",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "internal-announcement",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Post Announcement",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#announcements",
+"text": "={{$json.message}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Post Announcement", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-004",
+"title": "Employee Onboarding Checklist",
+"category": "productivity",
+"subcategory": "HR Ops",
+"description": "Trigger onboarding steps for new employees.",
+"difficulty": "Intermediate",
+"tags": ["onboarding", "hr"],
+"requirements": ["Webhook"],
+"useCase": "Standardize employee onboarding",
+"n8nWorkflow": {
+"name": "Employee Onboarding Checklist",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "employee-onboarding",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-005",
+"title": "Weekly Team Report Reminder",
+"category": "productivity",
+"subcategory": "Reporting",
+"description": "Remind team members to submit weekly reports.",
+"difficulty": "Beginner",
+"tags": ["reports", "reminder"],
+"requirements": ["Email SMTP"],
+"useCase": "Improve reporting consistency",
+"n8nWorkflow": {
+"name": "Weekly Team Report Reminder",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "weeks", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Reminder Email",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[team@example.com](mailto:team@example.com)",
+"subject": "Weekly Report Reminder",
+"text": "Please submit your weekly report."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Reminder Email", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-006",
+"title": "Meeting Notes Distribution",
+"category": "productivity",
+"subcategory": "Meetings",
+"description": "Distribute meeting notes via email.",
+"difficulty": "Beginner",
+"tags": ["meetings", "notes"],
+"requirements": ["Email SMTP"],
+"useCase": "Share meeting outcomes",
+"n8nWorkflow": {
+"name": "Meeting Notes Distribution",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "meeting-notes",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Notes",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[team@example.com](mailto:team@example.com)",
+"subject": "Meeting Notes",
+"text": "={{$json.notes}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Notes", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-007",
+"title": "Internal Approval Request",
+"category": "productivity",
+"subcategory": "Approvals",
+"description": "Route internal approval requests.",
+"difficulty": "Intermediate",
+"tags": ["approval", "workflow"],
+"requirements": ["Webhook"],
+"useCase": "Standardize approvals",
+"n8nWorkflow": {
+"name": "Internal Approval Request",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "approval-request",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Check Amount",
+"type": "n8n-nodes-base.if",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"conditions": {
+"number": [
+{
+"value1": "={{$json.amount}}",
+"operation": "larger",
+"value2": 1000
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Check Amount", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-008",
+"title": "Daily Focus Reminder",
+"category": "productivity",
+"subcategory": "Personal Productivity",
+"description": "Send daily focus reminders to employees.",
+"difficulty": "Beginner",
+"tags": ["focus", "reminder"],
+"requirements": ["Slack"],
+"useCase": "Encourage daily priorities",
+"n8nWorkflow": {
+"name": "Daily Focus Reminder",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "days", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Focus Message",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#general",
+"text": "What is your main focus today?"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Focus Message", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-009",
+"title": "Internal Data Cleanup",
+"category": "productivity",
+"subcategory": "Data",
+"description": "Normalize internal records.",
+"difficulty": "Beginner",
+"tags": ["data", "cleanup"],
+"requirements": ["Webhook"],
+"useCase": "Maintain clean internal data",
+"n8nWorkflow": {
+"name": "Internal Data Cleanup",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "internal-data-cleanup",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Normalize Field",
+"type": "n8n-nodes-base.set",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"values": {
+"string": [
+{
+"name": "name",
+"value": "={{$json.name.trim()}}"
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Normalize Field", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-010",
+"title": "Office System Health Check",
+"category": "productivity",
+"subcategory": "Operations",
+"description": "Monitor internal system availability.",
+"difficulty": "Intermediate",
+"tags": ["healthcheck", "ops"],
+"requirements": ["HTTP API"],
+"useCase": "Ensure internal tools are online",
+"n8nWorkflow": {
+"name": "Office System Health Check",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "hours", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Ping System",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://internal.system/health](https://internal.system/health)",
+"method": "GET"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Ping System", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-011",
+"title": "Time-Off Request Notification",
+"category": "productivity",
+"subcategory": "HR Ops",
+"description": "Notify managers of time-off requests.",
+"difficulty": "Beginner",
+"tags": ["pto", "hr"],
+"requirements": ["Email SMTP"],
+"useCase": "Track employee time off",
+"n8nWorkflow": {
+"name": "Time-Off Request Notification",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "time-off-request",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Notification",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[manager@example.com](mailto:manager@example.com)",
+"subject": "Time-Off Request",
+"text": "A new time-off request has been submitted."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Notification", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-012",
+"title": "Weekly Planning Reminder",
+"category": "productivity",
+"subcategory": "Planning",
+"description": "Remind team to plan the week ahead.",
+"difficulty": "Beginner",
+"tags": ["planning", "weekly"],
+"requirements": ["Slack"],
+"useCase": "Encourage proactive planning",
+"n8nWorkflow": {
+"name": "Weekly Planning Reminder",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "weeks", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Planning Message",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#team",
+"text": "Please plan your priorities for this week."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Planning Message", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-013",
+"title": "Internal Documentation Update Alert",
+"category": "productivity",
+"subcategory": "Knowledge Base",
+"description": "Notify team when internal docs are updated.",
+"difficulty": "Beginner",
+"tags": ["docs", "knowledge"],
+"requirements": ["Slack"],
+"useCase": "Keep team informed of documentation changes",
+"n8nWorkflow": {
+"name": "Internal Documentation Update Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "docs-update",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Notify Slack",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#docs",
+"text": "Internal documentation has been updated"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Notify Slack", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-014",
+"title": "Internal Incident Alert",
+"category": "productivity",
+"subcategory": "Operations",
+"description": "Alert team about internal incidents.",
+"difficulty": "Intermediate",
+"tags": ["incident", "alerts"],
+"requirements": ["Slack"],
+"useCase": "Respond quickly to incidents",
+"n8nWorkflow": {
+"name": "Internal Incident Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "internal-incident",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Incident Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#incidents",
+"text": "An internal incident has been reported"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Incident Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "productivity-015",
+"title": "Monthly Productivity Summary",
+"category": "productivity",
+"subcategory": "Reporting",
+"description": "Send monthly productivity summary.",
+"difficulty": "Intermediate",
+"tags": ["summary", "monthly"],
+"requirements": ["Email SMTP"],
+"useCase": "Review team productivity trends",
+"n8nWorkflow": {
+"name": "Monthly Productivity Summary",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "months", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Summary",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[leadership@example.com](mailto:leadership@example.com)",
+"subject": "Monthly Productivity Summary",
+"text": "Here is the monthly productivity overview."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Summary", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+}
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "marketing",
+    "name": "Marketing & Growth Automation",
+    "description": "Automate content, social media, email campaigns, and growth workflows"
+  },
+  {
+    "id": "sales",
+    "name": "Sales & Lead Management",
+    "description": "Lead capture, CRM sync, follow-ups, and revenue automation"
+  },
+  {
+    "id": "support",
+    "name": "Customer Support & Operations",
+    "description": "Support tickets, SLAs, escalation, and customer workflows"
+  },
+  {
+    "id": "ai",
+    "name": "AI & LLM Automations",
+    "description": "AI-powered workflows using ChatGPT and LLMs"
+  },
+  {
+    "id": "ecommerce",
+    "name": "E-commerce Automation",
+    "description": "Orders, payments, inventory, and reviews"
+  },
+  {
+    "id": "productivity",
+    "name": "Internal Productivity & Ops",
+    "description": "Team productivity, reporting, and operations"
+  },
+  {
+    "id": "finance",
+    "name": "Finance & Reporting",
+    "description": "Invoices, revenue tracking, and financial reporting"
+  },
+  {
+    "id": "developer",
+    "name": "Developer & Technical Automation",
+    "description": "APIs, monitoring, logs, and backups"
+  }
+]

@@ -1,0 +1,706 @@
+[
+{
+"id": "ecommerce-001",
+"title": "New Order Webhook Intake",
+"category": "ecommerce",
+"subcategory": "Orders",
+"description": "Receive new e-commerce orders via webhook.",
+"difficulty": "Beginner",
+"tags": ["orders", "webhook"],
+"requirements": ["Webhook"],
+"useCase": "Capture new orders centrally",
+"n8nWorkflow": {
+"name": "New Order Webhook Intake",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "new-order",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-002",
+"title": "Order Confirmation Email",
+"category": "ecommerce",
+"subcategory": "Orders",
+"description": "Send order confirmation emails to customers.",
+"difficulty": "Beginner",
+"tags": ["email", "orders"],
+"requirements": ["Email SMTP"],
+"useCase": "Confirm orders automatically",
+"n8nWorkflow": {
+"name": "Order Confirmation Email",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "order-confirmation",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Confirmation",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "={{$json.email}}",
+"subject": "Order Confirmation",
+"text": "Thank you for your order."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Confirmation", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-003",
+"title": "Order Paid Slack Alert",
+"category": "ecommerce",
+"subcategory": "Notifications",
+"description": "Notify team when an order is paid.",
+"difficulty": "Beginner",
+"tags": ["slack", "payments"],
+"requirements": ["Slack"],
+"useCase": "Real-time payment notifications",
+"n8nWorkflow": {
+"name": "Order Paid Slack Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "order-paid",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Slack Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#orders",
+"text": "A new order has been paid"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Slack Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-004",
+"title": "Abandoned Cart Reminder",
+"category": "ecommerce",
+"subcategory": "Recovery",
+"description": "Send reminder emails for abandoned carts.",
+"difficulty": "Intermediate",
+"tags": ["abandoned-cart", "email"],
+"requirements": ["Email SMTP"],
+"useCase": "Recover lost sales",
+"n8nWorkflow": {
+"name": "Abandoned Cart Reminder",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "hours", "value": 6 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Reminder",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[customer@example.com](mailto:customer@example.com)",
+"subject": "You left items in your cart",
+"text": "Complete your purchase before items sell out."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Reminder", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-005",
+"title": "Order Fulfillment Webhook",
+"category": "ecommerce",
+"subcategory": "Fulfillment",
+"description": "Send order data to fulfillment provider.",
+"difficulty": "Intermediate",
+"tags": ["fulfillment", "shipping"],
+"requirements": ["HTTP API"],
+"useCase": "Automate order fulfillment",
+"n8nWorkflow": {
+"name": "Order Fulfillment Webhook",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "order-fulfillment",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send to Fulfillment",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.fulfillment.com/orders](https://api.fulfillment.com/orders)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={{$json}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send to Fulfillment", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-006",
+"title": "Low Inventory Alert",
+"category": "ecommerce",
+"subcategory": "Inventory",
+"description": "Alert when product inventory is low.",
+"difficulty": "Intermediate",
+"tags": ["inventory", "alerts"],
+"requirements": ["Slack"],
+"useCase": "Prevent stockouts",
+"n8nWorkflow": {
+"name": "Low Inventory Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "low-inventory",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Inventory Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#inventory",
+"text": "Inventory is running low for a product"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Inventory Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-007",
+"title": "Product Data Cleanup",
+"category": "ecommerce",
+"subcategory": "Data",
+"description": "Normalize product data on update.",
+"difficulty": "Beginner",
+"tags": ["data", "products"],
+"requirements": ["Webhook"],
+"useCase": "Improve product data quality",
+"n8nWorkflow": {
+"name": "Product Data Cleanup",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "product-cleanup",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Normalize Name",
+"type": "n8n-nodes-base.set",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"values": {
+"string": [
+{
+"name": "productName",
+"value": "={{$json.name.trim()}}"
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Normalize Name", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-008",
+"title": "Customer Welcome Email",
+"category": "ecommerce",
+"subcategory": "Customers",
+"description": "Send welcome email to new customers.",
+"difficulty": "Beginner",
+"tags": ["customers", "email"],
+"requirements": ["Email SMTP"],
+"useCase": "Onboard new customers",
+"n8nWorkflow": {
+"name": "Customer Welcome Email",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "customer-created",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Welcome Email",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "={{$json.email}}",
+"subject": "Welcome to Our Store",
+"text": "Thanks for creating an account with us."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Welcome Email", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-009",
+"title": "Refund Request Notification",
+"category": "ecommerce",
+"subcategory": "Returns",
+"description": "Notify support team of refund requests.",
+"difficulty": "Beginner",
+"tags": ["refunds", "alerts"],
+"requirements": ["Email SMTP"],
+"useCase": "Handle refund requests faster",
+"n8nWorkflow": {
+"name": "Refund Request Notification",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "refund-request",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Refund Alert",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[support@example.com](mailto:support@example.com)",
+"subject": "New Refund Request",
+"text": "A customer has requested a refund."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Refund Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-010",
+"title": "Daily Sales Report",
+"category": "ecommerce",
+"subcategory": "Reporting",
+"description": "Send daily sales summary email.",
+"difficulty": "Intermediate",
+"tags": ["sales", "report"],
+"requirements": ["Email SMTP"],
+"useCase": "Track daily store performance",
+"n8nWorkflow": {
+"name": "Daily Sales Report",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "days", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Sales Report",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[owner@example.com](mailto:owner@example.com)",
+"subject": "Daily Sales Report",
+"text": "Here is your daily sales summary."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Sales Report", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-011",
+"title": "Fraud Risk Flagging",
+"category": "ecommerce",
+"subcategory": "Security",
+"description": "Flag high-risk orders automatically.",
+"difficulty": "Advanced",
+"tags": ["fraud", "risk"],
+"requirements": ["Webhook"],
+"useCase": "Detect potential fraud",
+"n8nWorkflow": {
+"name": "Fraud Risk Flagging",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "fraud-check",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Check Risk Score",
+"type": "n8n-nodes-base.if",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"conditions": {
+"number": [
+{
+"value1": "={{$json.riskScore}}",
+"operation": "largerEqual",
+"value2": 80
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Check Risk Score", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-012",
+"title": "Shipping Status Update",
+"category": "ecommerce",
+"subcategory": "Shipping",
+"description": "Update customers on shipping status.",
+"difficulty": "Beginner",
+"tags": ["shipping", "email"],
+"requirements": ["Email SMTP"],
+"useCase": "Improve post-purchase communication",
+"n8nWorkflow": {
+"name": "Shipping Status Update",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "shipping-update",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Shipping Update",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "={{$json.email}}",
+"subject": "Your Order Has Shipped",
+"text": "Your order is on the way."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Shipping Update", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-013",
+"title": "Product Review Request",
+"category": "ecommerce",
+"subcategory": "Reviews",
+"description": "Request product reviews after delivery.",
+"difficulty": "Beginner",
+"tags": ["reviews", "email"],
+"requirements": ["Email SMTP"],
+"useCase": "Collect customer reviews",
+"n8nWorkflow": {
+"name": "Product Review Request",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "days", "value": 7 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Review Request",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[customer@example.com](mailto:customer@example.com)",
+"subject": "Leave a Review",
+"text": "Please share your experience with the product."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Review Request", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-014",
+"title": "Price Change Monitoring",
+"category": "ecommerce",
+"subcategory": "Pricing",
+"description": "Monitor and react to price changes.",
+"difficulty": "Intermediate",
+"tags": ["pricing", "monitoring"],
+"requirements": ["Webhook"],
+"useCase": "Track pricing updates",
+"n8nWorkflow": {
+"name": "Price Change Monitoring",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "price-change",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "ecommerce-015",
+"title": "E-commerce Platform Health Check",
+"category": "ecommerce",
+"subcategory": "Operations",
+"description": "Monitor store API availability.",
+"difficulty": "Intermediate",
+"tags": ["healthcheck", "monitoring"],
+"requirements": ["HTTP API"],
+"useCase": "Ensure store uptime",
+"n8nWorkflow": {
+"name": "E-commerce Platform Health Check",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "hours", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Check Store API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.store.com/health](https://api.store.com/health)",
+"method": "GET"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Check Store API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+}
+]

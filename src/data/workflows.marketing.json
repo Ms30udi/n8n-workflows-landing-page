@@ -1,0 +1,766 @@
+[
+{
+"id": "marketing-social-001",
+"title": "Blog to Twitter Auto Post",
+"category": "marketing",
+"subcategory": "Social Media",
+"description": "Automatically post new blog articles to Twitter.",
+"difficulty": "Beginner",
+"tags": ["blog", "twitter", "automation"],
+"requirements": ["HTTP API"],
+"useCase": "Share blog posts on Twitter automatically",
+"n8nWorkflow": {
+"name": "Blog to Twitter Auto Post",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "blog-to-twitter",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Set Tweet",
+"type": "n8n-nodes-base.set",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"values": {
+"string": [
+{
+"name": "tweet",
+"value": "={{$json.title}} {{$json.url}}"
+}
+]
+}
+}
+},
+{
+"id": "3",
+"name": "Post Tweet",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [700, 300],
+"parameters": {
+"url": "[https://api.twitter.com/2/tweets](https://api.twitter.com/2/tweets)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={'text': $json.tweet}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Set Tweet", "type": "main", "index": 0 }]]
+},
+"Set Tweet": {
+"main": [[{ "node": "Post Tweet", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-social-002",
+"title": "Blog to LinkedIn Auto Post",
+"category": "marketing",
+"subcategory": "Social Media",
+"description": "Automatically publish blog posts to LinkedIn.",
+"difficulty": "Beginner",
+"tags": ["blog", "linkedin"],
+"requirements": ["HTTP API"],
+"useCase": "Distribute blog content on LinkedIn",
+"n8nWorkflow": {
+"name": "Blog to LinkedIn Auto Post",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "blog-to-linkedin",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Set Post",
+"type": "n8n-nodes-base.set",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"values": {
+"string": [
+{
+"name": "post",
+"value": "={{$json.title}} - {{$json.url}}"
+}
+]
+}
+}
+},
+{
+"id": "3",
+"name": "Post to LinkedIn",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [700, 300],
+"parameters": {
+"url": "[https://api.linkedin.com/v2/ugcPosts](https://api.linkedin.com/v2/ugcPosts)",
+"method": "POST",
+"jsonParameters": true,
+"bodyParametersJson": "={'text': $json.post}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Set Post", "type": "main", "index": 0 }]]
+},
+"Set Post": {
+"main": [[{ "node": "Post to LinkedIn", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-social-003",
+"title": "RSS Feed Social Scheduler",
+"category": "marketing",
+"subcategory": "Content Distribution",
+"description": "Fetch RSS feeds and schedule social posts.",
+"difficulty": "Intermediate",
+"tags": ["rss", "social"],
+"requirements": ["HTTP API"],
+"useCase": "Automate RSS content sharing",
+"n8nWorkflow": {
+"name": "RSS Feed Social Scheduler",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "hours", "value": 6 }] }
+}
+},
+{
+"id": "2",
+"name": "Fetch RSS",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://example.com/rss.xml](https://example.com/rss.xml)",
+"method": "GET"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Fetch RSS", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-email-004",
+"title": "Email Campaign Trigger",
+"category": "marketing",
+"subcategory": "Email",
+"description": "Trigger marketing email campaigns via webhook.",
+"difficulty": "Beginner",
+"tags": ["email", "campaign"],
+"requirements": ["Email SMTP"],
+"useCase": "Send campaign emails automatically",
+"n8nWorkflow": {
+"name": "Email Campaign Trigger",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "email-campaign",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Email",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "={{$json.email}}",
+"subject": "Marketing Campaign",
+"text": "={{$json.message}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Email", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-links-005",
+"title": "UTM Link Generator",
+"category": "marketing",
+"subcategory": "Analytics",
+"description": "Generate UTM tracking links automatically.",
+"difficulty": "Beginner",
+"tags": ["utm", "tracking"],
+"requirements": ["Webhook"],
+"useCase": "Standardize UTM creation",
+"n8nWorkflow": {
+"name": "UTM Link Generator",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "utm-generator",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Build UTM",
+"type": "n8n-nodes-base.set",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"values": {
+"string": [
+{
+"name": "utmUrl",
+"value": "={{$json.url}}?utm_source={{$json.source}}&utm_campaign={{$json.campaign}}"
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Build UTM", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-monitor-006",
+"title": "Campaign Performance Webhook",
+"category": "marketing",
+"subcategory": "Monitoring",
+"description": "Receive campaign performance data and notify Slack.",
+"difficulty": "Beginner",
+"tags": ["performance", "alerts"],
+"requirements": ["Slack"],
+"useCase": "Monitor campaign metrics in real time",
+"n8nWorkflow": {
+"name": "Campaign Performance Webhook",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "campaign-performance",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Slack Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#marketing",
+"text": "={{$json.summary}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Slack Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-outreach-007",
+"title": "Influencer Outreach Automation",
+"category": "marketing",
+"subcategory": "Outreach",
+"description": "Send automated influencer outreach emails.",
+"difficulty": "Intermediate",
+"tags": ["influencer", "outreach"],
+"requirements": ["Email SMTP"],
+"useCase": "Scale influencer collaborations",
+"n8nWorkflow": {
+"name": "Influencer Outreach Automation",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "days", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Outreach Email",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[influencer@example.com](mailto:influencer@example.com)",
+"subject": "Collaboration Opportunity",
+"text": "We would love to collaborate with you."
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Outreach Email", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-content-008",
+"title": "Content Repurposing Workflow",
+"category": "marketing",
+"subcategory": "Content",
+"description": "Create short snippets from long-form content.",
+"difficulty": "Beginner",
+"tags": ["content", "repurpose"],
+"requirements": ["Webhook"],
+"useCase": "Repurpose content for social media",
+"n8nWorkflow": {
+"name": "Content Repurposing Workflow",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "content-repurpose",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Create Snippet",
+"type": "n8n-nodes-base.set",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"values": {
+"string": [
+{
+"name": "snippet",
+"value": "={{$json.content.substring(0,120)}}"
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Create Snippet", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-leads-009",
+"title": "Lead Magnet Delivery",
+"category": "marketing",
+"subcategory": "Leads",
+"description": "Deliver lead magnets via email automatically.",
+"difficulty": "Beginner",
+"tags": ["lead", "magnet"],
+"requirements": ["Email SMTP"],
+"useCase": "Send lead magnets instantly",
+"n8nWorkflow": {
+"name": "Lead Magnet Delivery",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "lead-magnet",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Magnet",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "={{$json.email}}",
+"subject": "Your Free Resource",
+"text": "Here is your requested download."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Magnet", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-webhook-010",
+"title": "Marketing Webhook Intake",
+"category": "marketing",
+"subcategory": "Integrations",
+"description": "Central webhook to collect marketing events.",
+"difficulty": "Beginner",
+"tags": ["webhook", "events"],
+"requirements": ["Webhook"],
+"useCase": "Collect marketing events",
+"n8nWorkflow": {
+"name": "Marketing Webhook Intake",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "marketing-intake",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-testing-011",
+"title": "Growth Experiment Tracking",
+"category": "marketing",
+"subcategory": "Testing",
+"description": "Track A/B experiment variants.",
+"difficulty": "Advanced",
+"tags": ["growth", "experiment"],
+"requirements": ["Webhook"],
+"useCase": "Measure experiment performance",
+"n8nWorkflow": {
+"name": "Growth Experiment Tracking",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "growth-experiment",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Check Variant",
+"type": "n8n-nodes-base.if",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"conditions": {
+"string": [
+{
+"value1": "={{$json.variant}}",
+"operation": "equal",
+"value2": "A"
+}
+]
+}
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Check Variant", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-social-012",
+"title": "Social Mention Monitoring",
+"category": "marketing",
+"subcategory": "Monitoring",
+"description": "Monitor brand mentions on social platforms.",
+"difficulty": "Intermediate",
+"tags": ["social", "monitoring"],
+"requirements": ["HTTP API"],
+"useCase": "Detect brand mentions",
+"n8nWorkflow": {
+"name": "Social Mention Monitoring",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "hours", "value": 12 }] }
+}
+},
+{
+"id": "2",
+"name": "Fetch Mentions",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.socialsearch.com/mentions](https://api.socialsearch.com/mentions)",
+"method": "GET"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Fetch Mentions", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-email-013",
+"title": "Newsletter Publishing Trigger",
+"category": "marketing",
+"subcategory": "Email",
+"description": "Send newsletters when published.",
+"difficulty": "Beginner",
+"tags": ["newsletter", "email"],
+"requirements": ["Email SMTP"],
+"useCase": "Distribute newsletters",
+"n8nWorkflow": {
+"name": "Newsletter Publishing Trigger",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "newsletter-publish",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Newsletter",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[subscriber@example.com](mailto:subscriber@example.com)",
+"subject": "New Newsletter",
+"text": "Latest edition is live."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Newsletter", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-alerts-014",
+"title": "Campaign Alert Notifications",
+"category": "marketing",
+"subcategory": "Alerts",
+"description": "Send Slack alerts for campaign issues.",
+"difficulty": "Beginner",
+"tags": ["alerts", "campaign"],
+"requirements": ["Slack"],
+"useCase": "Get instant campaign alerts",
+"n8nWorkflow": {
+"name": "Campaign Alert Notifications",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "campaign-alert",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#alerts",
+"text": "={{$json.alert}}"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "marketing-data-015",
+"title": "Marketing Data Collection",
+"category": "marketing",
+"subcategory": "Analytics",
+"description": "Collect daily marketing performance data.",
+"difficulty": "Intermediate",
+"tags": ["data", "analytics"],
+"requirements": ["HTTP API"],
+"useCase": "Centralize marketing metrics",
+"n8nWorkflow": {
+"name": "Marketing Data Collection",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "days", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Fetch Metrics",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.marketingdata.com/stats](https://api.marketingdata.com/stats)",
+"method": "GET"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Fetch Metrics", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+}
+]

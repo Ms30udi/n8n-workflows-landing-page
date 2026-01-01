@@ -1,0 +1,668 @@
+[
+{
+"id": "developer-001",
+"title": "Incoming Bug Report Webhook",
+"category": "developer",
+"subcategory": "Bug Tracking",
+"description": "Receive bug reports from external systems via webhook.",
+"difficulty": "Beginner",
+"tags": ["bugs", "webhook"],
+"requirements": ["Webhook"],
+"useCase": "Centralize bug report intake",
+"n8nWorkflow": {
+"name": "Incoming Bug Report Webhook",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "bug-report",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-002",
+"title": "Bug Report Slack Alert",
+"category": "developer",
+"subcategory": "Notifications",
+"description": "Notify developers of new bug reports in Slack.",
+"difficulty": "Beginner",
+"tags": ["bugs", "slack"],
+"requirements": ["Slack"],
+"useCase": "Instant bug visibility",
+"n8nWorkflow": {
+"name": "Bug Report Slack Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "bug-slack-alert",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Slack Message",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#dev-alerts",
+"text": "New bug report received"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Slack Message", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-003",
+"title": "Deployment Notification",
+"category": "developer",
+"subcategory": "CI/CD",
+"description": "Notify team when a deployment occurs.",
+"difficulty": "Beginner",
+"tags": ["deployment", "notifications"],
+"requirements": ["Slack"],
+"useCase": "Track deployments centrally",
+"n8nWorkflow": {
+"name": "Deployment Notification",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "deployment-event",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Post Deployment Message",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#deployments",
+"text": "A new deployment has been completed"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Post Deployment Message", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-004",
+"title": "API Error Monitoring",
+"category": "developer",
+"subcategory": "Monitoring",
+"description": "Capture API error events via webhook.",
+"difficulty": "Intermediate",
+"tags": ["api", "errors"],
+"requirements": ["Webhook"],
+"useCase": "Monitor backend API errors",
+"n8nWorkflow": {
+"name": "API Error Monitoring",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "api-error",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-005",
+"title": "High Error Rate Alert",
+"category": "developer",
+"subcategory": "Monitoring",
+"description": "Alert developers when error rate exceeds threshold.",
+"difficulty": "Intermediate",
+"tags": ["alerts", "errors"],
+"requirements": ["Slack"],
+"useCase": "Detect production issues early",
+"n8nWorkflow": {
+"name": "High Error Rate Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "error-rate-alert",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Error Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#dev-alerts",
+"text": "High API error rate detected"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Error Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-006",
+"title": "Pull Request Created Notification",
+"category": "developer",
+"subcategory": "Code Review",
+"description": "Notify team when a pull request is opened.",
+"difficulty": "Beginner",
+"tags": ["pull-request", "code-review"],
+"requirements": ["Slack"],
+"useCase": "Speed up code reviews",
+"n8nWorkflow": {
+"name": "Pull Request Created Notification",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "pull-request",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Notify Reviewers",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#code-review",
+"text": "A new pull request is ready for review"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Notify Reviewers", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-007",
+"title": "Scheduled Dependency Update Reminder",
+"category": "developer",
+"subcategory": "Maintenance",
+"description": "Remind developers to update dependencies.",
+"difficulty": "Beginner",
+"tags": ["dependencies", "maintenance"],
+"requirements": ["Slack"],
+"useCase": "Keep dependencies up to date",
+"n8nWorkflow": {
+"name": "Scheduled Dependency Update Reminder",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "weeks", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Reminder",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#dev",
+"text": "Weekly reminder to check dependency updates"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Reminder", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-008",
+"title": "Build Failure Alert",
+"category": "developer",
+"subcategory": "CI/CD",
+"description": "Alert team when a build fails.",
+"difficulty": "Intermediate",
+"tags": ["build", "ci"],
+"requirements": ["Slack"],
+"useCase": "React quickly to build failures",
+"n8nWorkflow": {
+"name": "Build Failure Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "build-failure",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Build Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#ci-cd",
+"text": "Build failed in CI pipeline"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Build Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-009",
+"title": "Release Notes Distribution",
+"category": "developer",
+"subcategory": "Releases",
+"description": "Email release notes to internal stakeholders.",
+"difficulty": "Beginner",
+"tags": ["release", "email"],
+"requirements": ["Email SMTP"],
+"useCase": "Communicate new releases",
+"n8nWorkflow": {
+"name": "Release Notes Distribution",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "release-notes",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Send Release Email",
+"type": "n8n-nodes-base.emailSend",
+"typeVersion": 2,
+"position": [450, 300],
+"parameters": {
+"toEmail": "[team@example.com](mailto:team@example.com)",
+"subject": "New Release Notes",
+"text": "A new software release is available."
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Send Release Email", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-010",
+"title": "API Latency Monitoring",
+"category": "developer",
+"subcategory": "Monitoring",
+"description": "Monitor API latency via scheduled checks.",
+"difficulty": "Intermediate",
+"tags": ["latency", "api"],
+"requirements": ["HTTP API"],
+"useCase": "Ensure API performance",
+"n8nWorkflow": {
+"name": "API Latency Monitoring",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "minutes", "value": 15 }] }
+}
+},
+{
+"id": "2",
+"name": "Ping API",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://api.example.com/health](https://api.example.com/health)",
+"method": "GET"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Ping API", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-011",
+"title": "Secrets Rotation Reminder",
+"category": "developer",
+"subcategory": "Security",
+"description": "Remind team to rotate secrets periodically.",
+"difficulty": "Beginner",
+"tags": ["security", "secrets"],
+"requirements": ["Slack"],
+"useCase": "Improve security hygiene",
+"n8nWorkflow": {
+"name": "Secrets Rotation Reminder",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "months", "value": 3 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Security Reminder",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#security",
+"text": "Quarterly reminder to rotate secrets"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Security Reminder", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-012",
+"title": "System Log Intake",
+"category": "developer",
+"subcategory": "Logs",
+"description": "Collect system logs via webhook.",
+"difficulty": "Beginner",
+"tags": ["logs", "webhook"],
+"requirements": ["Webhook"],
+"useCase": "Centralize logging events",
+"n8nWorkflow": {
+"name": "System Log Intake",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "log-intake",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+}
+],
+"connections": {},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-013",
+"title": "Code Freeze Notification",
+"category": "developer",
+"subcategory": "Process",
+"description": "Notify team when code freeze starts.",
+"difficulty": "Beginner",
+"tags": ["code-freeze", "process"],
+"requirements": ["Slack"],
+"useCase": "Prevent late changes",
+"n8nWorkflow": {
+"name": "Code Freeze Notification",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "months", "value": 1 }] }
+}
+},
+{
+"id": "2",
+"name": "Send Freeze Alert",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#dev",
+"text": "Code freeze period has started"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Send Freeze Alert", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-014",
+"title": "Service Uptime Alert",
+"category": "developer",
+"subcategory": "Operations",
+"description": "Alert when a critical service goes down.",
+"difficulty": "Advanced",
+"tags": ["uptime", "ops"],
+"requirements": ["HTTP API"],
+"useCase": "Detect service outages",
+"n8nWorkflow": {
+"name": "Service Uptime Alert",
+"nodes": [
+{
+"id": "1",
+"name": "Schedule Trigger",
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"rule": { "interval": [{ "field": "minutes", "value": 5 }] }
+}
+},
+{
+"id": "2",
+"name": "Check Service",
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4,
+"position": [450, 300],
+"parameters": {
+"url": "[https://service.example.com/health](https://service.example.com/health)",
+"method": "GET"
+}
+}
+],
+"connections": {
+"Schedule Trigger": {
+"main": [[{ "node": "Check Service", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+},
+{
+"id": "developer-015",
+"title": "Postmortem Document Notification",
+"category": "developer",
+"subcategory": "Incidents",
+"description": "Notify team when a postmortem document is ready.",
+"difficulty": "Beginner",
+"tags": ["incident", "postmortem"],
+"requirements": ["Slack"],
+"useCase": "Share incident learnings",
+"n8nWorkflow": {
+"name": "Postmortem Document Notification",
+"nodes": [
+{
+"id": "1",
+"name": "Webhook Trigger",
+"type": "n8n-nodes-base.webhook",
+"typeVersion": 1,
+"position": [200, 300],
+"parameters": {
+"path": "postmortem-ready",
+"httpMethod": "POST",
+"responseMode": "onReceived"
+}
+},
+{
+"id": "2",
+"name": "Notify Team",
+"type": "n8n-nodes-base.slack",
+"typeVersion": 1,
+"position": [450, 300],
+"parameters": {
+"channel": "#incidents",
+"text": "Postmortem document is ready for review"
+}
+}
+],
+"connections": {
+"Webhook Trigger": {
+"main": [[{ "node": "Notify Team", "type": "main", "index": 0 }]]
+}
+},
+"active": false,
+"settings": {},
+"versionId": "1",
+"meta": { "instanceId": "ai-generated" }
+}
+}
+]
